@@ -1034,6 +1034,7 @@ export default function MarketingReportsPage() {
     reach: 0,
     impression: 0,
     leads: 0,
+    awareness: "",
     followers: 0,
     spend: 0,
     cpl: 0,
@@ -1050,6 +1051,7 @@ export default function MarketingReportsPage() {
     reach: 0,
     impression: 0,
     leads: 0,
+    awareness: "",
     spend: 0,
     cpl: 0,
     remarks: "",
@@ -1317,6 +1319,7 @@ export default function MarketingReportsPage() {
           reach: 0,
           impression: 0,
           leads: 0,
+          awareness: "",
           spend: 0,
           cpl: 0,
           remarks: "",
@@ -1390,6 +1393,7 @@ export default function MarketingReportsPage() {
           reach: 0,
           impression: 0,
           leads: 0,
+          awareness: "",
           followers: 0,
           spend: 0,
           cpl: 0,
@@ -1750,6 +1754,7 @@ export default function MarketingReportsPage() {
           isZeroOrEmpty(report.reach) &&
           isZeroOrEmpty(report.impression) &&
           isZeroOrEmpty(report.leads) &&
+          isZeroOrEmpty(report.awareness) &&
           isZeroOrEmpty(report.revenue) &&
           isZeroOrEmpty(report.followers) &&
           isZeroOrEmpty(report.spend) &&
@@ -1762,6 +1767,7 @@ export default function MarketingReportsPage() {
             isZeroOrEmpty(editFormData.reach) &&
             isZeroOrEmpty(editFormData.impression) &&
             isZeroOrEmpty(editFormData.leads) &&
+            isZeroOrEmpty(editFormData.awareness) &&
             isZeroOrEmpty(editFormData.spend) &&
             isZeroOrEmpty(editFormData.cpl);
             
@@ -2005,6 +2011,7 @@ export default function MarketingReportsPage() {
       isZeroOrEmpty(r.reach) &&
       isZeroOrEmpty(r.impression) &&
       isZeroOrEmpty(r.leads) &&
+      isZeroOrEmpty(r.awareness) &&
       isZeroOrEmpty(r.revenue) &&
       isZeroOrEmpty(r.followers) &&
       isZeroOrEmpty(r.spend) &&
@@ -2237,6 +2244,7 @@ export default function MarketingReportsPage() {
           Reach: r.reach || 0,
           Impressions: r.impression || 0,
           Leads: r.leads || 0,
+          Awareness: r.awareness || "",
           Spend: r.spend || 0,
           CPL: r.cpl || 0,
           Revenue: r.revenue || 0,
@@ -3051,6 +3059,7 @@ export default function MarketingReportsPage() {
                   reach: 0,
                   impression: 0,
                   leads: 0,
+                  awareness: "",
                   followers: 0,
                   spend: 0,
                   cpl: 0,
@@ -3360,6 +3369,9 @@ export default function MarketingReportsPage() {
                         Leads
                       </TableHead>
                       <TableHead className="text-center font-bold text-slate-700">
+                        Awareness
+                      </TableHead>
+                      <TableHead className="text-center font-bold text-slate-700">
                         Revenue (₹)
                       </TableHead>
                       <TableHead className="text-center font-bold text-slate-700">
@@ -3392,7 +3404,7 @@ export default function MarketingReportsPage() {
                         {loading ? (
                           <TableRow>
                             <TableCell
-                              colSpan={15}
+                              colSpan={16}
                               className="text-center py-20"
                             >
                               <Loader2 className="w-8 h-8 animate-spin mx-auto text-brand-teal" />
@@ -3406,7 +3418,7 @@ export default function MarketingReportsPage() {
                             {filteredDaily.length === 0 ? (
                               <TableRow>
                                 <TableCell
-                                  colSpan={15}
+                                  colSpan={16}
                                   className="text-center py-20 text-slate-400 italic"
                                 >
                                   {selectedClientFilter === "" ? "Please select a client from the left sidebar to view daily reports." : "No daily reports found."}
@@ -3463,6 +3475,7 @@ export default function MarketingReportsPage() {
                                                   isZeroOrEmpty(report.reach) &&
                                                   isZeroOrEmpty(report.impression) &&
                                                   isZeroOrEmpty(report.leads) &&
+                                                  isZeroOrEmpty(report.awareness) &&
                                                   isZeroOrEmpty(report.revenue) &&
                                                   isZeroOrEmpty(report.followers) &&
                                                   isZeroOrEmpty(report.spend) &&
@@ -3626,6 +3639,34 @@ export default function MarketingReportsPage() {
                                                       />
                                                     ) : (
                                                       report.leads
+                                                    )}
+                                                  </TableCell>
+
+                                                  <TableCell
+                                                    className={`text-center ${canEditMarketing ? "cursor-text hover:bg-slate-50" : ""}`}
+                                                    onClick={() =>
+                                                      startEditingRow(report)
+                                                    }
+                                                  >
+                                                    {editingRowId ===
+                                                    report.id ? (
+                                                      <Input
+                                                        type="text"
+                                                        className="h-8 text-xs text-center outline-none min-w-[60px]"
+                                                        value={
+                                                          editFormData.awareness ??
+                                                          ""
+                                                        }
+                                                        onChange={(e) =>
+                                                          setEditFormData({
+                                                            ...editFormData,
+                                                            awareness:
+                                                              e.target.value,
+                                                          })
+                                                        }
+                                                      />
+                                                    ) : (
+                                                      report.awareness || "-"
                                                     )}
                                                   </TableCell>
 
@@ -3892,6 +3933,9 @@ export default function MarketingReportsPage() {
                                             <TableCell className="text-center text-slate-600">
                                               {groupTotals.leads.toLocaleString()}
                                             </TableCell>
+                                            <TableCell className="text-center text-slate-400">
+                                              -
+                                            </TableCell>
                                             <TableCell className="text-center font-semibold text-brand-teal">
                                               ₹
                                               {(
@@ -4003,6 +4047,9 @@ export default function MarketingReportsPage() {
                         </TableCell>
                         <TableCell className="text-center font-bold text-slate-900">
                           {dailyTotals.leads.toLocaleString()}
+                        </TableCell>
+                        <TableCell className="text-center font-bold text-slate-400">
+                          -
                         </TableCell>
                         <TableCell className="text-center font-bold text-brand-teal">
                           ₹{(dailyTotals.revenue || 0).toLocaleString()}
@@ -4147,6 +4194,15 @@ export default function MarketingReportsPage() {
                         />
                       </div>
                       <div className="space-y-2">
+                        <Label>Awareness</Label>
+                        <Input 
+                          className="h-10 bg-white" 
+                          placeholder="Awareness"
+                          value={quickAddData.awareness || ""}
+                          onChange={(e) => setQuickAddData({...quickAddData, awareness: e.target.value})}
+                        />
+                      </div>
+                      <div className="space-y-2">
                         <Label>Spend (₹)</Label>
                         <Input 
                           type="number" step="0.01"
@@ -4175,7 +4231,7 @@ export default function MarketingReportsPage() {
                           onChange={(e) => setQuickAddData({...quickAddData, remarks: e.target.value})}
                         />
                       </div>
-                      <div className="space-y-2">
+                      <div className="space-y-2 md:col-span-2">
                         <Label>Leads File (Optional)</Label>
                         {quickAddData.leadsFileUrl ? (
                           <div className="flex items-center gap-2 p-2 bg-emerald-50 border border-emerald-200 rounded-lg h-10">
@@ -4919,7 +4975,7 @@ export default function MarketingReportsPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="space-y-2">
                 <Label>Reach</Label>
                 <Input
@@ -4955,6 +5011,19 @@ export default function MarketingReportsPage() {
                     setDailyFormData({
                       ...dailyFormData,
                       leads: parseInt(e.target.value) || 0,
+                    })
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Awareness</Label>
+                <Input
+                  placeholder="Awareness"
+                  value={dailyFormData.awareness || ""}
+                  onChange={(e) =>
+                    setDailyFormData({
+                      ...dailyFormData,
+                      awareness: e.target.value,
                     })
                   }
                 />

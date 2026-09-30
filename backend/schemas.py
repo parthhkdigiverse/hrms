@@ -1839,6 +1839,7 @@ class MarketingDailyReportBase(BaseModel):
     reach: int = 0
     impression: int = 0
     leads: int = 0
+    awareness: Optional[Union[str, int, float]] = None
     followers: int = 0
     spend: float = 0
     cpl: float = 0
@@ -1867,6 +1868,7 @@ class MarketingDailyReportUpdate(BaseModel):
     reach: Optional[int] = None
     impression: Optional[int] = None
     leads: Optional[int] = None
+    awareness: Optional[Union[str, int, float]] = None
     followers: Optional[int] = None
     spend: Optional[float] = None
     cpl: Optional[float] = None

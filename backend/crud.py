@@ -4947,6 +4947,7 @@ def format_field_changes(old_doc: dict, update_data: dict, entity_prefix: str = 
         "campaigns": "Campaigns",
         "adSpend": "Ad Spend",
         "leads": "Leads Count",
+        "awareness": "Awareness",
         "reach": "Reach",
         "impressions": "Impressions",
         "clicks": "Clicks",
